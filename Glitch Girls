@@ -1,0 +1,21 @@
+// server.js  →  https://glitch.com/edit/#!/your-bot-hub
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.post('/webhook/gumroad', (req, res) => {
+  const { sale } = req.body;
+  if (sale) {
+    // broadcast to all 40 bots via their API
+    broadcast(sale.license_key);
+  }
+  res.sendStatus(200);
+});
+
+function broadcast(key) {
+  // hit each bot's unlock endpoint
+  const bots = ['https://bot1.com/unlock', 'https://bot2.com/unlock', ...];
+  bots.forEach(url => fetch(url, {method:'POST', body:JSON.stringify({key}), headers:{'Content-Type':'application/json'}}));
+}
+
+app.listen(process.env.PORT || 3000);
