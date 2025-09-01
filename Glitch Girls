@@ -1,4 +1,4 @@
-// server.js  →  https://glitch.com/edit/#!/your-bot-hub
+// server.js  →  https://kainjames.gumroad.com/l/glitchgirl
 const express = require('express');
 const app = express();
 app.use(express.json());
